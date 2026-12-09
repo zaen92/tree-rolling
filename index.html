@@ -113,25 +113,7 @@ label{display:block;font-size:13px;color:#9a8f82;margin-bottom:6px}
 .mkerr:empty{display:none}
 .sharebox{background:#f1ebe1;border-radius:14px;padding:13px 15px;font-size:14px;word-break:break-all;margin:0 0 4px;color:#3a332c;user-select:all}
 .small{font-size:13px;color:#8b8073;margin:12px 0 6px}
-.note{position:fixed;inset:0;z-index:30;background:#e9e2d6;color:#2b2520;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s;-webkit-overflow-scrolling:touch}
-.note.on{opacity:1;pointer-events:auto}
-.note .pg{position:relative;max-width:560px;min-height:100%;margin:0 auto;padding:30px 22px calc(60px + env(safe-area-inset-bottom)) 58px;background:#fbf8f2 repeating-linear-gradient(transparent 0 31px,#e4ddd1 31px 32px);background-position:0 14px;box-shadow:0 0 30px rgba(0,0,0,.12)}
-.note .pg::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:1.5px;background:#e9a2a9;opacity:.75}
-.note .nh{font-family:"Gowun Batang",serif;line-height:32px;margin:0 50px 32px 0}
-.note .nh small{display:block;font-size:12px;letter-spacing:2px;color:#9a8f82}
-.note .nh b{display:block;font-size:24px;line-height:1.3;margin:4px 0}
-.note .nh span{color:#8b8073;font-size:14px}
-.note .ent{position:relative;margin:0 0 32px;line-height:32px}
-.note .ent .ic{position:absolute;left:-54px;top:-2px;width:36px;height:36px;transform:rotate(-8deg)}
-.note .ent .ic svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.2))}
-.note .who{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:"Gowun Batang",serif}
-.note .who b{font-size:16px;overflow-wrap:anywhere}
-.note .who span{flex:none;font-size:12px;color:#a89c8e}
-.note .ent p{margin:0;font-family:"Gowun Batang",serif;font-size:16px;line-height:32px;color:#3a332c;white-space:pre-wrap;overflow-wrap:anywhere}
-.note .end{text-align:center;color:#a89c8e;font-family:"Gowun Batang",serif;font-size:14px;line-height:32px}
-.note .x{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:31;width:44px;height:44px;border:0;border-radius:12px;background:#1f1b17;color:#fbf8f2;font-size:24px;line-height:1}
 .credit{margin:8px 0 0;text-align:center;font-family:"Gowun Batang",serif;font-size:11px;letter-spacing:1.5px;color:#aab3c6;opacity:.45}
-.note .credit{margin:0;color:#a89c8e;opacity:.8;line-height:32px}
 .step{background:#f6f1e8;border-radius:16px;padding:14px;margin:0 0 10px}
 .step.key{background:#fff;border:1.5px dashed #cdbfa9}
 .step .sharebox{background:#fff;margin:0}
@@ -140,6 +122,80 @@ label{display:block;font-size:13px;color:#9a8f82;margin-bottom:6px}
 .small2{font-size:13px;color:#8b8073;margin:0 0 8px;line-height:1.55}
 .notice.warn{background:rgba(251,248,242,.94);color:#3a332c;text-align:left;display:flex;flex-direction:column;gap:8px}
 .notice .nb{align-self:flex-start;border:0;border-radius:99px;background:#1f1b17;color:#fbf8f2;padding:8px 14px;font-size:13px;min-height:36px}
+.note{position:fixed;inset:0;z-index:30;background:rgba(4,6,14,.8);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:70px 18px calc(24px + env(safe-area-inset-bottom));opacity:0;pointer-events:none;transition:opacity .3s}
+.note.on{opacity:1;pointer-events:auto}
+.note .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fbf8f2;font-size:24px;line-height:1}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px;width:100%;max-height:100%;min-height:0}
+.stage .btn{max-width:300px;margin-top:22px}
+.bk-cap{color:#e8e2d6;font-family:"Gowun Batang",serif;margin:0}
+.book{position:relative;width:236px;height:322px;flex:none;animation:bkIn .6s ease both}
+.book .pages{position:absolute;inset:6px -7px -5px 10px;border-radius:2px 8px 8px 2px;background:repeating-linear-gradient(90deg,#efe8db 0 1px,#fbf8f2 1px 3px);box-shadow:0 22px 36px rgba(0,0,0,.55)}
+.cover{position:absolute;inset:0;border-radius:3px 10px 10px 3px;background:#22412d;color:#e2c47c;text-align:center;overflow:hidden;box-shadow:inset 12px 0 14px -8px rgba(0,0,0,.65)}
+.cover::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.028) 0 2px,transparent 2px 4px),radial-gradient(120% 80% at 70% 20%,rgba(255,255,255,.08),transparent 60%)}
+.cover::after{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:rgba(0,0,0,.28)}
+.cover .fr{position:absolute;inset:16px 14px 16px 28px;border:1px solid rgba(226,196,124,.5);border-radius:3px}
+.cover .in{position:relative;padding:28px 18px 0 30px}
+.cover .yr{font-size:10px;letter-spacing:3px;opacity:.85}
+.cover h3{font-family:"Gowun Batang",serif;font-weight:700;font-size:21px;line-height:1.35;margin:6px 0 0;white-space:pre-line;overflow-wrap:anywhere}
+.cover .wr{position:relative;width:132px;height:132px;margin:14px auto 8px}
+.cover .wr i,.page .wr2 i{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px}
+.cover .wr i svg,.page .wr2 i svg,.page .stk svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.cover .ct{font-size:12px;opacity:.85}
+.ribbon{position:absolute;bottom:-30px;right:42px;width:11px;height:58px;background:#b3283a;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
+.page{position:relative;width:min(320px,100%);min-height:min(440px,70vh);max-height:calc(100vh - 170px);overflow-y:auto;background:#fbf8f2 repeating-linear-gradient(transparent 0 31px,#e7e0d4 31px 32px);background-position:0 118px;background-attachment:local;border-radius:2px 10px 10px 2px;padding:40px 22px 50px 30px;color:#2b2520;box-shadow:0 22px 40px rgba(0,0,0,.55),inset 16px 0 18px -14px rgba(0,0,0,.28)}
+.page .stk{position:absolute;top:10px;right:16px;width:62px;height:62px;transform:rotate(9deg)}
+.page .fm{font-family:"Gowun Batang",serif;font-size:11px;letter-spacing:1.5px;color:#9a8f82}
+.page .nm{font-family:"Gowun Batang",serif;font-weight:700;font-size:21px;margin:2px 70px 30px 0;overflow-wrap:anywhere}
+.page .tx{font-family:"Gowun Batang",serif;font-size:16px;line-height:32px;color:#3a332c;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.page .pn{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-family:"Gowun Batang",serif;font-size:12px;color:#a89c8e}
+.page .dt{position:absolute;bottom:14px;right:22px;font-size:11px;color:#b2a697}
+.page.last{background-image:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.page.last b{font-family:"Gowun Batang",serif;font-size:24px}
+.page.last span{color:#8b8073;font-size:14px}
+.page .wr2{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:18px 0 10px;max-width:250px}
+.page .wr2 i{position:relative;margin:0}
+.page .credit{color:#a89c8e;opacity:.8}
+.bnav{display:flex;align-items:center;gap:18px;color:#d8dce6;font-size:14px}
+.bnav button{width:48px;height:48px;border:0;border-radius:14px;background:rgba(255,255,255,.14);color:#fbf8f2;font-size:24px}
+.bnav button:disabled{opacity:.3}
+.bnav span{min-width:56px;text-align:center}
+.bnav[hidden]{display:none}
+.cover .wr i{animation:stick .5s cubic-bezier(.3,1.6,.5,1) backwards}
+.page.last .wr2 i{animation:stick .45s cubic-bezier(.3,1.6,.5,1) backwards}
+@keyframes stick{from{opacity:0;scale:0;translate:0 -14px}}
+.shine{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(105deg,transparent 42%,rgba(255,236,190,.22) 50%,transparent 58%);background-size:260% 100%;background-position:160% 0;animation:shine 4.5s 1.4s ease-in-out infinite}
+@keyframes shine{0%{background-position:160% 0}35%,100%{background-position:-60% 0}}
+.book{perspective:1400px;animation:bkIn .8s cubic-bezier(.2,.9,.3,1.1) both}
+@keyframes bkIn{from{opacity:0;transform:translateY(55vh) rotate(-8deg) scale(.9)}40%{opacity:1}}
+.book .pages{background:#fbf8f2 repeating-linear-gradient(transparent 0 15px,#ece5d9 15px 16px)}
+.cover{transform-origin:left center;transition:transform .85s cubic-bezier(.55,0,.25,1),opacity .25s .6s;backface-visibility:hidden}
+.book.opening{animation:none;transition:transform .85s ease;transform:translateX(30px) scale(1.06)}
+.book.opening .cover{transform:rotateY(-165deg);opacity:0}
+.book.opening .ribbon{opacity:0;transition:opacity .3s}
+.stage .btn{transition:opacity .25s,transform .25s}.stage .btn.gone{opacity:0;transform:translateY(10px);pointer-events:none}
+.pw{position:relative;width:min(320px,100%);perspective:1600px;display:flex}
+.pw .page{width:100%}
+.page.leaf{position:absolute;inset:0;transform-origin:left center;backface-visibility:hidden;z-index:2}
+.page.out{animation:flipOut .6s cubic-bezier(.45,0,.6,1) forwards}
+.page.in{animation:flipIn .6s cubic-bezier(.3,.2,.3,1) both}
+@keyframes flipOut{0%{transform:rotateY(0);filter:brightness(1)}60%{filter:brightness(.82)}100%{transform:rotateY(-110deg);opacity:0;filter:brightness(.7)}}
+@keyframes flipIn{0%{transform:rotateY(-110deg);opacity:0;filter:brightness(.7)}100%{transform:rotateY(0);opacity:1;filter:brightness(1)}}
+.page.rise{animation:rise .5s ease both}@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.page.last b{animation:rise .6s .1s ease both}
+.flier{position:fixed;z-index:40;pointer-events:none}
+.flier svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.45)) drop-shadow(0 0 8px rgba(255,236,190,.55))}
+.cover .wr i.wait{opacity:0;animation:none}
+.cover .wr i.land{animation:land .35s ease-out}
+@keyframes land{0%{scale:1.35}60%{scale:.9}100%{scale:1}}
+#orns .orn.flown{opacity:0}
+#orns .orn.shake .pop{animation:jig .42s ease-in-out}
+@keyframes jig{0%,100%{transform:none}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(12deg) scale(1.18)}70%{transform:rotate(-8deg) scale(1.12)}}
+.note{transition:opacity .3s,background-color .7s,backdrop-filter .7s}
+.note.pre{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.note.pre .x{opacity:0}
+.book.hold{animation:none;opacity:0}
+.stage .bk-cap{transition:opacity .6s .9s}.note.pre .bk-cap,.note.pre .stage .btn{opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){.note *,.note *::before{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -171,7 +227,7 @@ label{display:block;font-size:13px;color:#9a8f82;margin-bottom:6px}
 
 <div class="dim" id="dim"></div>
 <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="별"><div class="grab"></div><div id="sheetBody"></div></section>
-<section class="note" id="note" role="dialog" aria-modal="true" aria-label="편지 노트"><button class="x" id="noteX" aria-label="편지 노트 닫기">×</button><div class="pg" id="notePg"></div></section>
+<section class="note" id="note" role="dialog" aria-modal="true" aria-label="편지 책"><button class="x" id="noteX" aria-label="편지 책 닫기">×</button><div class="stage" id="bookStage"></div><div class="bnav" id="bookNav" hidden><button id="bookPrev" aria-label="앞 장">‹</button><span id="bookPg"></span><button id="bookNext" aria-label="다음 장">›</button></div></section>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -412,9 +468,11 @@ function render(){
     return `<g class="${cls}" data-id="${esc(n.id)}" transform="translate(${f1(s.x)} ${f1(s.y)})" tabindex="0" role="button" aria-label="${esc((n.from||'익명')+'님의 별')}"><g transform="translate(0 -28) rotate(${s.r}) translate(0 28)"><g class="pop"><g class="sw" style="transform-origin:0 -50px;animation-delay:${f1(-i*.61)}s"><svg class="ov" x="-28" y="-28" width="56" height="56" viewBox="0 0 100 100" overflow="visible">${paper(n.ornament)}</svg></g></g></g></g>`;
   }).join('');
   lastIds=new Set(notes.map(n=>n.id));if(tree)firstLoad=false;
-  $('noteBtn').hidden=!tree?.owner;$('noteBtn').textContent=canNote()?'편지 노트 열기':'편지 노트 · 12월 25일';
+  const bo=bookOpen();$('noteBtn').hidden=!tree?.owner||bo;$('noteBtn').textContent='편지 책 · 12월 25일';
+  if(bo){c.textContent='';c.append(el('b',null,notes.length+'통'),'의 편지가 책으로 묶였어요')}
   if(typeof ownerNotice==='function')ownerNotice();
-  $('writeLabel').textContent=notes.some(n=>n.mine)?'내 별 고치기':'별 달아 주기';
+  $('writeLabel').textContent=bo?'편지 책 펼치기':notes.some(n=>n.mine)?'내 별 고치기':'별 달아 주기';
+  if(render.bo!==bo){$('writeIcon').innerHTML=bo?BOOK_ICON:icon('star8:tomato');render.bo=bo}
 }
 const pick=e=>{const g=e.target.closest('.orn');if(!g)return;const n=notes.find(x=>x.id===g.dataset.id);if(n)openRead(n)};
 $('orns').addEventListener('click',pick);
@@ -468,20 +526,68 @@ function ownerNotice(){
 }
 $('shareBtn').onclick=()=>openShare(false);
 
-/* ── 편지 노트: 크리스마스에 모든 편지를 한 권으로 ── */
+/* ── 편지 책: 크리스마스에 모든 편지를 한 권으로 ── */
 function canNote(){return !!tree&&notes.length>0&&notes.every(n=>n.text!=null)}
-let noteFocus=null;
-function openNote(){
-  if(!canNote()){toast(!notes.length?'아직 달린 별이 없어요':'편지 노트는 12월 25일에 열려요');return}
-  const pg=$('notePg');pg.textContent='';
-  const h=el('div','nh');h.append(el('small',null,'CHRISTMAS LETTERS · '+new Date(notes[0].at).getFullYear()),el('b',null,treeName()+' 편지 노트'),el('span',null,notes.length+'통의 편지'));pg.append(h);
-  notes.forEach(n=>{const e=el('div','ent'),ic=el('div','ic');ic.innerHTML=icon(norm(n.ornament));const w=el('div','who');w.append(el('b',null,'FROM. '+(n.from||'익명')),el('span',null,fmt(n.at)));e.append(ic,w,el('p',null,n.text));pg.append(e)});
-  pg.append(el('div','end','메리 크리스마스'),el('p','credit','made by zaen'));
-  noteFocus=document.activeElement;$('note').classList.add('on');$('note').scrollTop=0;$('noteX').focus();
+function bookOpen(){return !!tree?.owner&&canNote()}
+var BOOK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="#1f1b17" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H19v15H5.5C4.7 19 4 19.7 4 20.5z"/><path d="M4 20.5C4 21.3 4.7 22 5.5 22H19v-3"/><path d="M12 8l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 10.1l2-.3z" fill="#e57b60" stroke="none"/></svg>';
+let noteFocus=null,bkAt=-1,bkX=null;
+function bookCover(){
+  const bk=el('div','book');bk.append(el('div','pages'));
+  const c=el('div','cover');c.append(el('div','fr'),el('div','shine'));
+  const inn=el('div','in');inn.append(el('div','yr','CHRISTMAS '+new Date(tree.created_at||notes[0].at).getFullYear()),el('h3',null,tree.name+'에게 온\n크리스마스 편지'));
+  const wr=el('div','wr'),ks=notes.slice(0,12).map(n=>n.ornament);
+  ks.forEach((k,i)=>{const a=i/ks.length*Math.PI*2-Math.PI/2,ic=el('i');ic.style.left=(66+Math.cos(a)*52)+'px';ic.style.top=(66+Math.sin(a)*52)+'px';ic.style.transform=`rotate(${(i*37)%30-15}deg)`;ic.style.animationDelay=(.45+i*.08)+'s';ic.dataset.id=notes[i].id;ic.innerHTML=icon(norm(k));wr.append(ic)});
+  inn.append(wr,el('div','ct',notes.length+'통의 편지'));c.append(inn);bk.append(c,el('div','ribbon'));return bk;
 }
-function closeNote(){$('note').classList.remove('on');noteFocus?.focus?.()}
+function bookPage(i){
+  const p=el('div','page');
+  if(i<notes.length){const n=notes[i],s=el('div','stk');s.innerHTML=icon(norm(n.ornament));
+    p.append(s,el('div','fm','FROM.'),el('div','nm',n.from||'익명'),el('p','tx',n.text),el('div','pn',`— ${i+1} —`),el('div','dt',fmt(n.at)));}
+  else{p.classList.add('last');const w=el('div','wr2');notes.slice(0,24).forEach((n,j)=>{const ic=el('i');ic.innerHTML=icon(norm(n.ornament));ic.style.transform=`rotate(${(j*41)%36-18}deg)`;ic.style.animationDelay=(.3+j*.05)+'s';w.append(ic)});
+    p.append(el('div','fm','THE END'),el('b',null,'메리 크리스마스'),el('span',null,notes.length+'명이 마음을 달아 줬어요'),w,el('p','credit','made by zaen'));}
+  return p;
+}
+function drawBook(dir){
+  const st=$('bookStage'),nav=$('bookNav');
+  if(bkAt<0){st.textContent='';const bk=bookCover(),b=el('button','btn','펼치기');
+    b.onclick=()=>{if(bk.classList.contains('opening'))return;bk.classList.add('opening');b.classList.add('gone');setTimeout(()=>{bkAt=0;st.textContent='';drawBook(0)},motion?820:0)};
+    st.append(el('p','bk-cap',treeName()),bk,b);nav.hidden=true;b.focus();return}
+  let pw=st.querySelector('.pw');if(!pw){st.textContent='';pw=el('div','pw');st.append(pw)}
+  pw.querySelectorAll('.out').forEach(x=>x.remove());
+  const cur=[...pw.children],old=cur.pop();cur.forEach(x=>x.remove());old?.classList.remove('leaf','in','rise');
+  const p=bookPage(bkAt);
+  const done=(x,f)=>{let ok=false;const go=()=>{if(!ok){ok=true;f()}};x.addEventListener('animationend',go,{once:true});setTimeout(go,700)};
+  if(old&&dir>0){pw.append(p,old);old.classList.add('leaf','out');done(old,()=>old.remove())}
+  else if(old&&dir<0){p.classList.add('leaf','in');pw.append(p);done(p,()=>{p.classList.remove('leaf','in');old.remove()})}
+  else{if(old)old.remove();p.classList.add('rise');pw.append(p)}
+  nav.hidden=false;$('bookPg').textContent=bkAt<notes.length?`${bkAt+1} / ${notes.length}`:'끝';
+  $('bookNext').disabled=bkAt>=notes.length;
+}
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+function turn(d){const n=bkAt+d;if(n<-1||n>notes.length)return;bkAt=n;drawBook(d)}
+function openNote(){
+  if(!canNote()){toast(!notes.length?'아직 달린 별이 없어요':'편지 책은 12월 25일에 열려요');return}
+  noteFocus=document.activeElement;bkAt=-1;drawBook(0);const nt=$('note');
+  if(!motion){nt.classList.add('on');return}
+  const bk=document.querySelector('#bookStage .book'),wr=[...bk.querySelectorAll('.cover .wr i')];
+  bk.classList.add('hold');wr.forEach(t=>t.classList.add('wait'));nt.classList.add('on','pre');
+  const vw=innerWidth,vh=innerHeight,dst=wr.map(t=>t.getBoundingClientRect());
+  const src=wr.map(t=>document.querySelector(`#orns .orn[data-id="${CSS.escape(t.dataset.id)}"]`));
+  src.forEach(o=>o?.classList.add('shake'));
+  setTimeout(()=>{wr.forEach((t,i)=>{const o=src[i],sv=o?.querySelector('svg.ov'),A=sv?sv.getBoundingClientRect():{left:vw/2-20,top:vh*.5,width:40,height:40},B=dst[i];
+    const f=el('div','flier');f.innerHTML=t.innerHTML;f.style.cssText=`left:${B.left}px;top:${B.top}px;width:${B.width}px;height:${B.height}px`;document.body.append(f);
+    if(o){o.classList.remove('shake');o.classList.add('flown')}
+    const bx=B.left+B.width/2,by=B.top+B.height/2,dx=A.left+A.width/2-bx,dy=A.top+A.height/2-by,sc=Math.max(.6,A.width/B.width),ang=i/wr.length*Math.PI*2-Math.PI/2,rr=Math.min(120,vw*.3),rx=vw/2+Math.cos(ang)*rr-bx,ry=Math.max(rr+70,vh*.24)+Math.sin(ang)*rr-by,sp=(i%2?1:-1)*360;
+    const an=f.animate([{transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(0deg)`},{transform:`translate(${(dx+rx)/2}px,${Math.min(dy,ry)-60}px) scale(1.5) rotate(${sp*.5}deg)`,offset:.22},{transform:`translate(${rx}px,${ry}px) scale(1.6) rotate(${sp}deg)`,offset:.42},{transform:`translate(${rx}px,${ry}px) scale(1.6) rotate(${sp}deg)`,offset:.62},{transform:`translate(0,0) scale(1) rotate(${sp}deg)`}],{duration:2300,delay:i*55,easing:'ease-in-out',fill:'both'});
+    an.onfinish=()=>{f.remove();t.classList.remove('wait');t.classList.add('land')}})},420);
+  setTimeout(()=>{nt.classList.remove('pre');bk.classList.remove('hold')},1550);
+}
+function closeNote(){document.querySelectorAll('.flier').forEach(x=>x.remove());document.querySelectorAll('#orns .flown').forEach(x=>x.classList.remove('flown'));$('note').classList.remove('on');noteFocus?.focus?.()}
 $('noteBtn').onclick=openNote;$('noteX').onclick=closeNote;
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('note').classList.contains('on'))closeNote()});
+$('bookPrev').onclick=()=>turn(-1);$('bookNext').onclick=()=>turn(1);
+$('bookStage').addEventListener('touchstart',e=>{bkX=e.touches[0].clientX},{passive:true});
+$('bookStage').addEventListener('touchend',e=>{if(bkX==null||bkAt<0)return;const dx=e.changedTouches[0].clientX-bkX;bkX=null;if(Math.abs(dx)>50)turn(dx<0?1:-1)});
+document.addEventListener('keydown',e=>{if(!$('note').classList.contains('on'))return;if(e.key==='Escape')closeNote();else if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1)});
 
 function openRead(n){
   openSheet('별 읽기',b=>{
@@ -554,7 +660,7 @@ function openSettings(){
   });
 }
 $('setBtn').onclick=openSettings;
-$('writeBtn').onclick=openWrite;
+$('writeBtn').onclick=()=>bookOpen()?openNote():openWrite();
 
 $('makeForm').onsubmit=async e=>{
   e.preventDefault();
