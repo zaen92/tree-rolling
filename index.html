@@ -197,7 +197,7 @@ DECOR+=`<g transform="translate(206 8) rotate(18)">${wmini(0,0,9,'#f6a5b9')}<pat
 
 /* ── 별 자리 30칸: 서로 멀리 떨어진 자리부터 채움 ── */
 const SL=[];
-{let tries=0;while(SL.length<PER&&tries<6000){tries++;const y=92+R()*350,w=hwW(y)*.84,x=200+(R()*2-1)*w;if(SL.every(s=>Math.hypot(s.x-x,s.y-y)>(tries<4000?52:42)))SL.push({x,y,r:+(R()*16-8).toFixed(1)})}}
+{let tries=0;while(SL.length<PER){tries++;const y=92+R()*350,w=hwW(y)*.84,x=200+(R()*2-1)*w,minD=tries<4000?52:tries<6000?42:Math.max(8,42-Math.floor((tries-6000)/500)*3);if(SL.every(s=>Math.hypot(s.x-x,s.y-y)>minD))SL.push({x,y,r:+(R()*16-8).toFixed(1)})}}
 SL.sort((a,b)=>Math.abs(a.x-200)/hwW(a.y)+a.y/600-(Math.abs(b.x-200)/hwW(b.y)+b.y/600));
 const SLOTS=(()=>{const pick=[0],left=SL.map((_,i)=>i).slice(1);while(left.length){let bi=0,bd=-1;left.forEach((j,k)=>{const d=Math.min(...pick.map(p=>Math.hypot((SL[p].x-SL[j].x)*1.25,SL[p].y-SL[j].y)));if(d>bd){bd=d;bi=k}});pick.push(left.splice(bi,1)[0])}return pick.map(i=>SL[i])})();
 
