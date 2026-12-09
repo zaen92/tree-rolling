@@ -452,7 +452,7 @@ function openRead(n){
     const locked=n.text==null;
     const L=el('div','letter');const badge=el('div','badge');badge.innerHTML=icon(key);L.append(badge);
     L.append(el('div','from','FROM.'),el('div','name',n.from||'익명'));
-    if(locked){const k=el('div','lock');k.style.marginTop='14px';k.append(el('b',null,'크리스마스에 열려요'),el('span',null,'이 별 속 편지는 12월 25일에 공개돼요'));L.append(k)}
+    if(locked){const k=el('div','lock');k.style.marginTop='14px';k.append(...(tree.owner?[el('b',null,'크리스마스에 열려요'),el('span',null,'이 별 속 편지는 12월 25일에 공개돼요')]:[el('b',null,tree.name+'님에게 보낸 편지예요'),el('span',null,'트리 주인과 쓴 사람만 읽을 수 있어요')]));L.append(k)}
     else{L.append(el('p','txt',n.text));const f=el('div','foot');f.append(el('span',null,`${SHAPES[sh]} · ${CNAME[cn]}`),el('span',null,fmt(n.at)));L.append(f)}
     b.append(L);
     const row=el('div','row');
@@ -470,7 +470,7 @@ function openWrite(){
   if(!SHAPES[sh])sh=sk[Math.floor(Math.random()*sk.length)];
   if(!COLORS[cn])cn=ck[Math.floor(Math.random()*ck.length)];
   openSheet('별 달기',b=>{
-    b.append(el('h2',null,mine?'내 별 고치기':treeName()+'에 별 달기'),el('p','hint',tree.secret&&!tree.open?'편지는 크리스마스에 공개돼요':'모양과 색을 고르고 마음을 적어 주세요'));
+    b.append(el('h2',null,mine?'내 별 고치기':treeName()+'에 별 달기'),el('p','hint',tree.secret&&!tree.open?'편지는 12월 25일에 '+tree.name+'님에게 공개돼요':'편지는 '+tree.name+'님과 나만 읽을 수 있어요'));
     const pv=el('div','preview');
     const sp=el('div','shapes');sp.setAttribute('role','group');sp.setAttribute('aria-label','모양 고르기');
     const cp=el('div','colors');cp.setAttribute('role','group');cp.setAttribute('aria-label','색 고르기');
@@ -506,7 +506,7 @@ function openSettings(){
     b.append(el('h2',null,'트리 설정'),el('p','hint','트리를 만든 사람만 바꿀 수 있어요'));
     const l=el('label',null,'이름');l.htmlFor='fTitle';
     const f=el('input','field');f.id='fTitle';f.maxLength=12;f.value=tree.name;f.style.marginBottom='12px';
-    const sw=el('label','switch');const sp=el('span',null,'크리스마스까지 비밀');sp.append(el('small',null,'12월 25일 전에는 쓴 사람만 자기 편지를 볼 수 있어요'));
+    const sw=el('label','switch');const sp=el('span',null,'크리스마스까지 비밀');sp.append(el('small',null,'켜 두면 12월 25일 전에는 나도 편지를 읽을 수 없어요. 편지는 언제나 나와 쓴 사람만 읽어요'));
     const c=document.createElement('input');c.type='checkbox';c.checked=!!tree.secret;sw.append(sp,c);
     const err=el('p','err','');const s=el('button','sb','저장');
     s.onclick=async()=>{const name=f.value.trim();if(!name){err.textContent='이름을 적어 주세요';return}s.disabled=true;try{const ok=await rpc('update_tree',{p_id:tree.id,p_key:keyFor(tree.id),p_name:name,p_secret:c.checked});if(!ok)throw 0;closeSheet();toast('저장했어요');await load()}catch(e){err.textContent='저장하지 못했어요';s.disabled=false}};
