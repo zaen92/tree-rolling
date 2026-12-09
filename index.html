@@ -219,7 +219,7 @@ label{display:block;font-size:13px;color:#9a8f82;margin-bottom:6px}
   <div class="pager" id="pager"><button id="prev" aria-label="이전 트리">‹</button><span id="pg">1 / 1</span><button id="next" aria-label="다음 트리">›</button></div>
   <div id="treeCta" hidden>
     <button class="btn" id="writeBtn"><span id="writeIcon"></span><span id="writeLabel">별 달아 주기</span></button>
-    <div class="links"><button class="lk" id="noteBtn" type="button" hidden>편지 노트</button><button class="lk" id="shareBtn" type="button">링크 공유하기</button><a class="lk" href="./" id="makeLink">나도 트리 만들기</a></div>
+    <div class="links"><button class="lk" id="noteBtn" type="button" hidden>편지 노트</button><button class="lk" id="shareBtn" type="button">링크 공유하기</button><button class="lk" id="selfWrite" type="button" hidden>내 트리에 별 달기</button><a class="lk" href="./" id="makeLink">나도 트리 만들기</a></div>
   </div>
   <form id="makeForm" hidden>
     <label class="mk" for="mkName"><input class="mkin" id="mkName" maxlength="12" placeholder="내 이름" autocomplete="nickname"><span>의 트리</span></label>
@@ -468,6 +468,7 @@ function render(){
   $('pg').textContent=`${page+1} / ${pages}`;
   $('prev').disabled=page===0;$('next').disabled=page===pages-1;
   $('empty').hidden=landing||notes.length>0;
+  $('empty').textContent=tree?.owner?'아직 비어 있어요. 링크를 보내 첫 별을 받아 보세요!':'아직 비어 있어요. 첫 별을 달아 주세요!';
   $('orns').innerHTML=notes.slice(page*PER,page*PER+PER).map((n,i)=>{
     const s=SLOTS[i],cls='orn'+(n.mine?' mine':'')+(!firstLoad&&!lastIds.has(n.id)?' new':'');
     return `<g class="${cls}" data-id="${esc(n.id)}" transform="translate(${f1(s.x)} ${f1(s.y)})" tabindex="0" role="button" aria-label="${esc((n.from||'익명')+'님의 별')}"><g transform="translate(0 -28) rotate(${s.r}) translate(0 28)"><g class="pop"><g class="sw" style="transform-origin:0 -50px;animation-delay:${f1(-i*.61)}s"><svg class="ov" x="-28" y="-28" width="56" height="56" viewBox="0 0 100 100" overflow="visible">${paper(n.ornament)}</svg></g></g></g></g>`;
@@ -476,8 +477,10 @@ function render(){
   const bo=bookOpen();$('noteBtn').hidden=!tree?.owner||bo;$('noteBtn').textContent='편지 책 · 12월 25일';
   if(bo){c.textContent='';c.append(el('b',null,notes.length+'통'),'의 편지가 책으로 묶였어요')}
   if(typeof ownerNotice==='function')ownerNotice();
-  $('writeLabel').textContent=bo?'편지 책 펼치기':notes.some(n=>n.mine)?'내 별 고치기':'별 달아 주기';
-  if(render.bo!==bo){$('writeIcon').innerHTML=bo?BOOK_ICON:icon('star8:tomato');render.bo=bo}
+  const own=!!tree?.owner,mode=bo?'book':own?'share':'write';
+  $('writeLabel').textContent=bo?'편지 책 펼치기':own?'친구들에게 링크 보내기':notes.some(n=>n.mine)?'내 별 고치기':'별 달아 주기';
+  if(render.mode!==mode){$('writeIcon').innerHTML=mode==='book'?BOOK_ICON:mode==='share'?SHARE_ICON:icon('star8:tomato');render.mode=mode}
+  $('shareBtn').hidden=own&&!bo;$('selfWrite').hidden=!own||bo;$('selfWrite').textContent=notes.some(n=>n.mine)?'내 별 고치기':'내 트리에 별 달기';
 }
 const pick=e=>{const g=e.target.closest('.orn');if(!g)return;const n=notes.find(x=>x.id===g.dataset.id);if(n)openRead(n)};
 $('orns').addEventListener('click',pick);
@@ -534,6 +537,7 @@ $('shareBtn').onclick=()=>openShare(false);
 /* ── 편지 책: 크리스마스에 모든 편지를 한 권으로 ── */
 function canNote(){return !!tree&&notes.length>0&&notes.every(n=>n.text!=null)}
 function bookOpen(){return !!tree?.owner&&canNote()}
+var SHARE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="#1f1b17" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5 20 4l-4.5 16-4-6.5z"/><path d="M11.5 13.5 20 4"/><circle cx="5" cy="19" r="1.6" fill="#e57b60" stroke="none"/></svg>';
 var BOOK_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="#1f1b17" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H19v15H5.5C4.7 19 4 19.7 4 20.5z"/><path d="M4 20.5C4 21.3 4.7 22 5.5 22H19v-3"/><path d="M12 8l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 10.1l2-.3z" fill="#e57b60" stroke="none"/></svg>';
 let noteFocus=null,bkAt=-1,bkX=null;
 function bookCover(){
@@ -665,7 +669,8 @@ function openSettings(){
   });
 }
 $('setBtn').onclick=openSettings;
-$('writeBtn').onclick=()=>bookOpen()?openNote():openWrite();
+$('writeBtn').onclick=()=>bookOpen()?openNote():tree?.owner?openShare(false):openWrite();
+$('selfWrite').onclick=openWrite;
 
 $('makeForm').onsubmit=async e=>{
   e.preventDefault();
