@@ -132,6 +132,14 @@ label{display:block;font-size:13px;color:#9a8f82;margin-bottom:6px}
 .note .x{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:31;width:44px;height:44px;border:0;border-radius:12px;background:#1f1b17;color:#fbf8f2;font-size:24px;line-height:1}
 .credit{margin:8px 0 0;text-align:center;font-family:"Gowun Batang",serif;font-size:11px;letter-spacing:1.5px;color:#aab3c6;opacity:.45}
 .note .credit{margin:0;color:#a89c8e;opacity:.8;line-height:32px}
+.step{background:#f6f1e8;border-radius:16px;padding:14px;margin:0 0 10px}
+.step.key{background:#fff;border:1.5px dashed #cdbfa9}
+.step .sharebox{background:#fff;margin:0}
+.step.key .sharebox{background:#f6f1e8}
+.slab{font-family:"Gowun Batang",serif;font-weight:700;font-size:15px;margin:0 0 8px}
+.small2{font-size:13px;color:#8b8073;margin:0 0 8px;line-height:1.55}
+.notice.warn{background:rgba(251,248,242,.94);color:#3a332c;text-align:left;display:flex;flex-direction:column;gap:8px}
+.notice .nb{align-self:flex-start;border:0;border-radius:99px;background:#1f1b17;color:#fbf8f2;padding:8px 14px;font-size:13px;min-height:36px}
 </style>
 </head>
 <body>
@@ -370,7 +378,7 @@ const keys=LS.get('tr_keys',{});
 function keyFor(id){if(!keys[id]){keys[id]=newKey();LS.set('tr_keys',keys)}return keys[id]}
 let tid=new URLSearchParams(location.search).get('t');
 if(tid&&!/^[A-Za-z0-9]{4,16}$/.test(tid))tid=null;
-{const m=location.hash.match(/k=([0-9a-f]{20,})/);if(m&&tid){keys[tid]=m[1];LS.set('tr_keys',keys);history.replaceState(null,'',location.pathname+location.search)}}
+{const m=location.hash.match(/k=([0-9a-f]{20,})/);if(m&&tid){keys[tid]=m[1];LS.set('tr_keys',keys);{const sv=LS.get('tr_saved',{});sv[tid]=1;LS.set('tr_saved',sv)}history.replaceState(null,'',location.pathname+location.search)}}
 const linkOf=id=>location.origin+location.pathname+'?t='+id;
 
 let tree=null,notes=[],page=0,firstLoad=true,lastIds=new Set(),missing=false;
@@ -405,6 +413,7 @@ function render(){
   }).join('');
   lastIds=new Set(notes.map(n=>n.id));if(tree)firstLoad=false;
   $('noteBtn').hidden=!tree?.owner;$('noteBtn').textContent=canNote()?'편지 노트 열기':'편지 노트 · 12월 25일';
+  if(typeof ownerNotice==='function')ownerNotice();
   $('writeLabel').textContent=notes.some(n=>n.mine)?'내 별 고치기':'별 달아 주기';
 }
 const pick=e=>{const g=e.target.closest('.orn');if(!g)return;const n=notes.find(x=>x.id===g.dataset.id);if(n)openRead(n)};
@@ -421,16 +430,41 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 
 async function copy(text){try{await navigator.clipboard.writeText(text);return true}catch(e){const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}t.remove();return ok}}
 
+/* ── 링크 공유: 친구용 링크 + 나만 간직할 관리 링크 ── */
+const saved=LS.get('tr_saved',{});
+const isSaved=()=>!!saved[tree?.id];
+function markSaved(){saved[tree.id]=1;LS.set('tr_saved',saved);render()}
+const adminLink=()=>linkOf(tree.id)+'#k='+keyFor(tree.id);
+function mkStep(cls,label,...kids){const s=el('div','step'+(cls?' '+cls:''));s.append(el('div','slab',label),...kids);return s}
+function mkRow(...bs){const r=el('div','row');r.style.marginTop='8px';bs.forEach(b=>r.append(b));return r}
+function friendStep(){
+  const url=linkOf(tree.id),sh=el('button','sb',navigator.share?'친구에게 공유하기':'링크 복사');
+  sh.onclick=async()=>{if(navigator.share){navigator.share({title:treeName(),text:treeName()+'에 별을 달아 주세요',url}).catch(()=>{})}else toast(await copy(url)?'링크를 복사했어요':'복사하지 못했어요. 위 주소를 길게 눌러 복사해 주세요')};
+  const row=mkRow(sh);
+  if(navigator.share){const cp=el('button','sb ghost','복사');cp.onclick=async()=>toast(await copy(url)?'링크를 복사했어요':'복사하지 못했어요');row.append(cp)}
+  return [el('div','sharebox',url),row];
+}
+function keyStep(){
+  const me=el('button','sb ghost','나에게 보내기'),cp=el('button','sb ghost','복사');
+  me.onclick=async()=>{if(navigator.share){try{await navigator.share({title:'내 트리 관리 링크',text:treeName()+' 관리 링크예요. 나만 간직하세요.',url:adminLink()});markSaved();toast('관리 링크를 저장했어요')}catch(e){}}else if(await copy(adminLink())){markSaved();toast('관리 링크를 복사했어요. 나에게 보내 두세요')}};
+  cp.onclick=async()=>{if(await copy(adminLink())){markSaved();toast('관리 링크를 복사했어요. 나에게 보내 두세요')}else toast('복사하지 못했어요')};
+  return [el('p','small2','휴대폰을 바꾸거나 기록을 지워도 이 링크를 열면 다시 내 트리를 관리할 수 있어요. 카톡 ‘나와의 채팅’에 보내 두세요. 다른 사람에게는 보내지 마세요.'),el('div','sharebox',linkOf(tree.id)+'#k=••••••••'),mkRow(me,cp)];
+}
 function openShare(first){
-  const url=linkOf(tree.id);
   openSheet('링크 공유',b=>{
-    b.append(el('h2',null,first?'트리가 생겼어요!':treeName()+' 링크'),el('p','hint','이 링크를 받은 사람은 누구나 별을 달 수 있어요'),el('div','sharebox',url));
-    const row=el('div','row');
-    const cp=el('button','sb'+(navigator.share?' ghost':''),'링크 복사');cp.onclick=async()=>{toast(await copy(url)?'링크를 복사했어요':'복사하지 못했어요. 위 주소를 길게 눌러 복사해 주세요')};row.append(cp);
-    if(navigator.share){const sh=el('button','sb','공유하기');sh.onclick=()=>navigator.share({title:treeName(),text:treeName()+'에 별을 달아 주세요 ⭐',url}).catch(()=>{});row.append(sh)}
-    b.append(row);
-    if(tree.owner)b.append(el('p','small','트리 설정(오른쪽 위)에서 다른 기기용 관리 링크를 받을 수 있어요'));
+    if(tree.owner){
+      b.append(el('h2',null,first?'트리가 생겼어요!':'내 트리 링크'),el('p','hint','링크가 두 개 있어요. 둘 다 챙겨 주세요'));
+      b.append(mkStep('','① 친구들에게 보낼 링크',...friendStep()),mkStep('key','② 나만 간직할 관리 링크',...keyStep()));
+    }else{
+      b.append(el('h2',null,treeName()+' 링크'),el('p','hint','이 링크를 받은 사람은 누구나 별을 달 수 있어요'),...friendStep());
+    }
   });
+}
+function openKeySave(){openSheet('관리 링크 저장',b=>{b.append(el('h2',null,'관리 링크 저장하기'),el('p','hint','지금은 이 휴대폰에서만 내 트리를 관리할 수 있어요'),mkStep('key','나만 간직할 관리 링크',...keyStep()))})}
+function ownerNotice(){
+  const n=$('notice');
+  if(tree?.owner&&!isSaved()){if(n.classList.contains('warn')&&n.textContent)return;n.textContent='';n.classList.add('warn');const bt=el('button','nb','관리 링크 저장하기');bt.onclick=openKeySave;n.append(el('span',null,'관리 링크를 아직 저장하지 않았어요. 지금은 이 휴대폰에서만 내 트리를 관리할 수 있어요'),bt)}
+  else if(n.classList.contains('warn')){n.classList.remove('warn');n.textContent=''}
 }
 $('shareBtn').onclick=()=>openShare(false);
 
@@ -496,7 +530,8 @@ function openWrite(){
       try{await rpc('put_note',{p_tree:tree.id,p_key:keyFor(tree.id),p_ornament:sh+':'+cn,p_from:from,p_text:text});LS.set('tr_from',from);closeSheet();toast(mine?'고쳤어요':'트리에 달았어요');await load()}
       catch(e){err.textContent=String(e.message).includes('full')?'이 트리는 별이 가득 찼어요 (300개)':'저장하지 못했어요. 잠시 후 다시 해 주세요';s.disabled=false}
     };
-    b.append(l1,f,l2,t,m,err,s);
+    const tip=el('p','small2','이 휴대폰에서만 내 별을 고칠 수 있어요. 고칠 일이 있으면 같은 휴대폰으로 다시 들어와 주세요.');tip.style.cssText='text-align:center;margin:10px 0 0';
+    b.append(l1,f,l2,t,m,err,s,tip);
   });
 }
 async function removeNote(n,btn){
@@ -515,7 +550,7 @@ function openSettings(){
     s.onclick=async()=>{const name=f.value.trim();if(!name){err.textContent='이름을 적어 주세요';return}s.disabled=true;try{const ok=await rpc('update_tree',{p_id:tree.id,p_key:keyFor(tree.id),p_name:name,p_secret:c.checked});if(!ok)throw 0;closeSheet();toast('저장했어요');await load()}catch(e){err.textContent='저장하지 못했어요';s.disabled=false}};
     b.append(l,f,sw,err,s);
     b.append(el('p','small','다른 기기에서도 이 트리를 관리하려면 아래 관리 링크를 열어 주세요. 나만 간직하고 다른 사람에게 보내지 마세요.'));
-    const ad=el('button','sb ghost','관리 링크 복사');ad.onclick=async()=>toast(await copy(linkOf(tree.id)+'#k='+keyFor(tree.id))?'관리 링크를 복사했어요':'복사하지 못했어요');b.append(ad);
+    const ad=el('button','sb ghost','관리 링크 복사');ad.onclick=async()=>{if(await copy(adminLink())){markSaved();toast('관리 링크를 복사했어요')}else toast('복사하지 못했어요')};b.append(ad);
   });
 }
 $('setBtn').onclick=openSettings;
